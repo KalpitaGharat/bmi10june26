@@ -1,0 +1,54 @@
+<html>
+	<head>
+		<title> 
+			BMI Calculator App
+		</title>
+		<style>
+			*{font-size:40px; text-align:center; font-family:Cambria;}
+			body{background-color:#EAF4FF;}
+			.nav{background-color:#234A84;}
+			.nav a{color:white; text-decoration:none; margin:5%; color:#D6EDEE;}
+			input{border:solid  #58A7B2;  background-color:#FFFFFF;}
+			 h2{border: solid #2E6B38; width:25%; margin:auto; padding:1%; background-color:#E8F3EA;border-radius:20%;}
+			.btn{width:20%;margin:1%;background-color:#E8F3EA; border: solid black;border-radius:50%; padding:0.9%;}
+		</style>
+	</head>
+	<body>
+		<div class="nav">
+			<a href = "index.html"> Home </a>
+			<a href = "aboutus.html"> AboutUs </a>
+			<a href = "converter.html"> Height Converter</a>
+		</div>
+		<h1> About Us </h1>
+		<h2> Kamal Classes Thane and Online</h2>
+		</br>
+		<h2> Python FSD, Java FSD and JavaScript FSD </h2>
+		</br></br>
+		<form onsubmit="process(event)">
+			<input type = "submit" value="WhatsApp" class="btn"/>
+			<input type = "submit" value="Email" class="btn"/>
+		</form>		
+		<script>	
+			function process(event)
+			{
+				event.preventDefault();
+				let action=document.activeElement.value;
+				if(action === "WhatsApp")
+				{
+					let mobile = "919221969978";
+					let msg = "Hello";
+					let url = "https://web.whatsapp.com/send?phone=" + mobile + "&text=" + encodeURIComponent(msg);
+					window.open(url,"_blank");
+				}
+				else if(action === "Email")
+				{
+					let email = "gharatkalpi@gmail.com";
+					let subject = "Message From Website";
+					let msg = "I need info";
+					let url = "https://mail.google.com/mail/?view=cm&fs=1" + "&to=" + email + "&su=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(msg);
+window.open(url, "_blank");
+				}			
+			}
+		</script>
+	</body>
+</html>

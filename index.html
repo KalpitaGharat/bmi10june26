@@ -1,0 +1,90 @@
+<html>
+	<head>
+		<title> 
+			BMI Calculator App
+		</title>
+		<style>
+			*{font-size:40px; text-align:center; font-family:Cambria;}
+			body{background-color:#EAF4FF;}
+			.nav{background-color:#234A84;}
+			.nav a{color:white; text-decoration:none; margin:5%; color:#D6EDEE;}
+			input{border:solid  #58A7B2;  background-color:#FFFFFF;}
+			 h2{border: solid #2E6B38; width : 55%; margin:auto; padding:1%; background-color:#E8F3EA;border-radius:20%;}
+			.btn{width:20%; margin:1%; background-color:#4A9CAD;}
+		</style>
+	</head>
+	<body>
+		<div class="nav">
+			<a href = "index.html"> Home </a>
+			<a href = "aboutus.html"> AboutUs </a>
+			<a href = "converter.html"> Height Converter</a>
+
+		</div>
+		<h1> BMI Calci App </h1>
+		<form onsubmit="find(event)">
+			<label> Weight in kg </label>
+				<input type = "number" step="0.01" id="id_wt" placeholder="Enter Weight in kg"/>
+			</br></br>
+			<label> Height in meters </label>
+				<input type = "number" step="0.01" id="id_ht" placeholder="Enter Height in meters"/>
+				</br></br>
+			<input type="submit" value="Calculate BMI" />
+		</form>
+		<h2 id="id_msg"></h2>
+			
+		<script>	
+			function find(event)
+			{
+				event.preventDefault();
+				let wt = document.getElementById("id_wt");
+				let ht = document.getElementById("id_ht");
+				let msg = document.getElementById("id_msg");
+			
+				if(wt.value === "")
+				{
+					alert("Please enter weight");
+					msg.textContent = "";
+					wt.focus();
+					return;
+				}
+
+				let w = parseFloat(wt.value);
+				if(w < 1)
+				{
+					alert("invalid weight");
+					msg.textContent = "";
+					wt.focus();
+					return;
+				}
+
+				if(ht.value === "")
+				{
+					alert("Please enter height");
+					msg.textContent = "";
+					ht.focus();
+					return;
+				}
+
+				let h = parseFloat(ht.value);
+				if(h < 1)
+				{
+					alert("invalid height");
+					msg.textContent = "";
+					ht.focus();
+					return;
+				}
+
+				let bmi = w /(h**2)
+				if(bmi < 18.5)
+					msg.textContent = bmi.toFixed(2) + " Underweight";
+				else if(bmi < 23)
+					msg.textContent = bmi.toFixed(2) + " Normal Weight";
+				else if(bmi < 25)
+					msg.textContent = bmi.toFixed(2) + " Overweight(At Risk)";
+				else
+					msg.textContent = bmi.toFixed(2) + " Obese";
+	
+			}
+		</script>
+	</body>
+</html>
